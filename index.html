@@ -1,1 +1,155 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ماشین‌حساب ترکیب سه‌بعدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b1f; --ink:#eef1ff; --muted:#9aa3d6;
+  --violet:#7c5cff; --cyan:#35e0ff; --coral:#ff6b8b; --glass:rgba(255,255,255,.07); --edge:rgba(255,255,255,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1d1a52 0%,var(--bg) 60%);
+  color:var(--ink);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;pointer-events:none;
+  transform:perspective(400px) rotateX(62deg);transform-origin:50% 100%;
+  background:
+    repeating-linear-gradient(90deg,rgba(124,92,255,.35) 0 1px,transparent 1px 60px),
+    repeating-linear-gradient(0deg,rgba(53,224,255,.3) 0 1px,transparent 1px 60px);
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 90%);mask-image:linear-gradient(to top,#000 10%,transparent 90%)}
+main{position:relative;max-width:460px;margin:0 auto;padding:18px 18px 40px}
+h1{margin:0;text-align:center;font-size:26px;font-weight:800}
+.sub{margin:4px 0 0;text-align:center;color:var(--muted);font-size:14px}
+
+.stage{height:190px;display:flex;align-items:center;justify-content:center;perspective:700px;margin-top:8px}
+.pop{transform-style:preserve-3d}
+.pop.go{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.cube{position:relative;width:96px;height:96px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;border-radius:14px;
+  border:1.5px solid var(--edge);background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(53,224,255,.3));
+  box-shadow:inset 0 0 24px rgba(255,255,255,.12),0 0 28px rgba(124,92,255,.35)}
+.face.f1{transform:translateZ(48px)} .face.f2{transform:rotateY(180deg) translateZ(48px)}
+.face.f3{transform:rotateY(90deg) translateZ(48px)} .face.f4{transform:rotateY(-90deg) translateZ(48px)}
+.face.f5{transform:rotateX(90deg) translateZ(48px)} .face.f6{transform:rotateX(-90deg) translateZ(48px)}
+.shadow{position:absolute;bottom:2px;width:110px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,92,255,.5),transparent)}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 4px 6px}
+.row{display:flex;align-items:center;gap:6px}
+input{flex:1;min-width:0;width:100%;font:inherit;font-size:28px;font-weight:800;text-align:center;direction:ltr;color:var(--ink);
+  background:rgba(0,0,0,.35);border:1.5px solid var(--edge);border-radius:14px;padding:10px 4px;
+  box-shadow:inset 0 4px 10px rgba(0,0,0,.5)}
+input:focus{outline:none;border-color:var(--cyan);box-shadow:inset 0 4px 10px rgba(0,0,0,.5),0 0 0 3px rgba(53,224,255,.25)}
+#copy:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+.deck{margin-top:22px;perspective:900px;display:grid;gap:14px}
+.card{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out;border-radius:20px;padding:16px 18px;
+  background:var(--glass);border:1.5px solid var(--edge);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 18px 30px rgba(0,0,0,.4)}
+.card.main{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(53,224,255,.18));border-color:rgba(53,224,255,.5)}
+.card h2{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--muted);transform:translateZ(18px)}
+.val{font-size:30px;font-weight:800;line-height:1.35;word-break:break-all;transform:translateZ(34px);text-shadow:0 6px 18px rgba(0,0,0,.45)}
+.card.main .val{color:var(--cyan);font-size:34px}
+.card:nth-child(2) .val{color:#d6ccff}
+.card:nth-child(3) .val{color:#ffc1d0;font-size:22px}
+.f{margin-top:6px;font-size:13px;color:var(--muted);direction:ltr;text-align:right;transform:translateZ(10px)}
+#copy{margin-top:12px;font:inherit;font-weight:700;color:#06232b;background:linear-gradient(180deg,#6df0ff,#27c7e4);border:0;border-radius:11px;padding:9px 16px;cursor:pointer;
+  box-shadow:0 4px 0 #14808f,0 8px 12px rgba(0,0,0,.4);transform:translateZ(24px);transition:box-shadow .08s}
+#copy:active{box-shadow:0 1px 0 #14808f}
+.err{margin-top:20px;text-align:center;font-weight:700;color:var(--coral);background:rgba(255,107,139,.1);border:1.5px solid rgba(255,107,139,.4);border-radius:14px;padding:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(-30deg)}.pop.go{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<main>
+  <h1>ماشین‌حساب ترکیب</h1>
+  <p class="sub">n را کل اعضا و r را تعداد انتخابی بگذار؛ نتیجه همان لحظه می‌آید.</p>
+
+  <div class="stage" aria-hidden="true">
+    <div class="pop" id="pop">
+      <div class="cube">
+        <div class="face f1">C</div><div class="face f2">P</div>
+        <div class="face f3">n</div><div class="face f4">r</div>
+        <div class="face f5">✦</div><div class="face f6">❖</div>
+      </div>
+    </div>
+    <div class="shadow"></div>
+  </div>
+
+  <div class="fields">
+    <div class="field"><label for="n">n (کل)</label>
+      <div class="row"><input id="n" inputmode="numeric" autocomplete="off" value="10"></div></div>
+    <div class="field"><label for="r">r (انتخاب)</label>
+      <div class="row"><input id="r" inputmode="numeric" autocomplete="off" value="3"></div></div>
+  </div>
+
+  <div id="err" class="err" hidden></div>
+  <div class="deck" id="out">
+    <div class="card main">
+      <h2>ترکیب</h2><div class="val" id="c">—</div>
+      <div class="f">C(n, r) = n! / (r! × (n−r)!)</div>
+      <button id="copy">کپی نتیجه</button>
+    </div>
+    <div class="card"><h2>جایگشت (ترتیب مهم است)</h2><div class="val" id="p">—</div><div class="f">P(n, r) = n! / (n−r)!</div></div>
+    <div class="card"><h2>فاکتوریل n</h2><div class="val" id="fact">—</div></div>
+  </div>
+</main>
+<script>
+(function(){
+  var nEl=document.getElementById("n"),rEl=document.getElementById("r"),err=document.getElementById("err"),out=document.getElementById("out");
+  var cEl=document.getElementById("c"),pEl=document.getElementById("p"),fEl=document.getElementById("fact"),pop=document.getElementById("pop");
+  var last="";
+  function norm(s){
+    return s.replace(/[۰-۹]/g,function(d){return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d));})
+            .replace(/[٠-٩]/g,function(d){return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));}).trim();
+  }
+  function fmt(b){return b.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+  function show(msg){ if(msg){err.textContent=msg;err.hidden=false;out.hidden=true;} else{err.hidden=true;out.hidden=false;} }
+  function bump(){pop.classList.remove("go");void pop.offsetWidth;pop.classList.add("go");}
+  function calc(){
+    var ns=norm(nEl.value),rs=norm(rEl.value);
+    if(ns===""||rs===""){show("n و r را وارد کن.");return;}
+    if(!/^\d+$/.test(ns)||!/^\d+$/.test(rs)){show("فقط عدد صحیح و نامنفی وارد کن.");return;}
+    var n=parseInt(ns,10),r=parseInt(rs,10);
+    if(n>2000){show("n حداکثر ۲۰۰۰ می‌تواند باشد.");return;}
+    if(r>n){show("r نمی‌تواند از n بزرگ‌تر باشد.");return;}
+    show("");
+    var k=Math.min(r,n-r),c=1n,i;
+    for(i=1;i<=k;i++){c=c*BigInt(n-k+i)/BigInt(i);}
+    var p=1n; for(i=0;i<r;i++){p*=BigInt(n-i);}
+    var f=1n; for(i=2;i<=n;i++){f*=BigInt(i);}
+    last=c.toString();
+    cEl.textContent=fmt(c);pEl.textContent=fmt(p);
+    var fs=f.toString();
+    fEl.textContent=fs.length>60?fs.slice(0,12)+"… ("+fs.length+" رقم)":fmt(f);
+    bump();
+  }
+  nEl.addEventListener("input",calc);rEl.addEventListener("input",calc);
+  document.getElementById("copy").addEventListener("click",function(){
+    var b=this;
+    try{navigator.clipboard.writeText(last).then(function(){b.textContent="کپی شد";setTimeout(function(){b.textContent="کپی نتیجه";},1200);});}catch(e){}
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".card"),function(card){
+    card.addEventListener("pointermove",function(e){
+      var b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      card.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg)";
+    });
+    ["pointerleave","pointercancel"].forEach(function(ev){card.addEventListener(ev,function(){card.style.transform="";});});
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
